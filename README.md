@@ -1,6 +1,5 @@
 # DevOps_ExampleRepo_ELysaght
-A test repo; in practice, this line would contain a brief description of the project this repo would be dedicated to. 
+# L00181900
 
-This README would also contain:
-- List of Team Members
-- Rules surrounding contacting Team / Code of Conduct
+This repository is dedicated to the hypothetical project StudySync.
+StudySync is a simple productivity application designed to help students organize their academic workload, track assignments and manage deadlines.
