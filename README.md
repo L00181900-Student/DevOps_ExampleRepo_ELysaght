@@ -84,6 +84,26 @@ Temporary supporting branches are removed following successful integration.
 - `release/v1.0.0`
 - `hotfix/v1.0.1`
 
+## Commit Message Convention
+
+StudySync follows the Conventional Commits specification to maintain a consistent, descriptive and traceable commit history.
+
+Commit messages follow the format:
+
+`<type>(<optional scope>): <description>`
+
+Supported commit types include:
+
+- `feat`: Introduction of new functionality.
+- `fix`: Resolution of software defects.
+- `docs`: Documentation changes.
+- `style`: Code formatting changes.
+- `refactor`: Code restructuring without functional changes.
+- `test`: Addition or modification of tests.
+- `chore`: Repository maintenance and administrative tasks.
+- `ci`: Continuous integration configuration.
+- `build`: Build system and dependency changes.
+- `perf`: Performance improvements.
 
 ## Continuous Integration
 
