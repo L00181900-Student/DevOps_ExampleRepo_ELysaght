@@ -105,6 +105,20 @@ Supported commit types include:
 - `build`: Build system and dependency changes.
 - `perf`: Performance improvements.
 
+## Automatic Documentation
+
+StudySync uses Javadoc to automatically generate HTML API documentation from Java source code comments.
+
+To generate the documentation, execute:
+
+`mvn javadoc:javadoc`
+
+The generated documentation is available at:
+
+`target/reports/apidocs/index.html`
+
+The documentation includes class descriptions, constructors, method summaries, parameters and return values.
+
 ## Continuous Integration
 
 GitHub Actions is used to demonstrate automated build and testing processes through Maven.
