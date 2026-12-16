@@ -1,36 +1,81 @@
+
 name: GitHub Actions - Maven Test
 
-run-name: ${{ github.actor }} is testing out GitHub Actions - Maven YML test
+run-name: StudySync CI - ${{ github.actor }}
 
 on:
   push:
     branches:
       - main
-      - L00181900-Student-patch-1
+      - develop
+      - 'feature/**'
+
   pull_request:
     branches:
       - main
-      - L00181900-Student-patch-1
+      - develop
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   MavenTest:
-    name: Run all tests on main branch
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.base_ref == 'main')
+    name: Build and test StudySync
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
 
       - name: Run a singular Maven test class
-        run: mvn test -Dtest=AdderTest
+        run: mvn test -Dtest=AssignmentTest
 
       - name: Run a singular Maven test method
-        run: mvn test -Dtest=AdderTest#shouldAddTwoNumbers
+        run: mvn test -Dtest=AssignmentTest#testGetTitle
 
-      - name: Build, test and package 
+      - name: Build, test and package
         run: mvn --batch-mode --no-transfer-progress clean verify
-        
-      - name: List workspace files
-        run: ls "${{ github.workspace }}"
+
+      - name: Generate API documentation
+        run: mvn javadoc:javadoc
+
+      - name: Verify repository secret
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+        run: |
+          if [ -z "$DEMO_SECRET" ]; then
+            echo "Repository secret is unavailable."
+          else
+            echo "Repository secret accessed successfully."
+          fi
+
+      - name: Upload unit test reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: target/surefire-reports/
+
+      - name: Upload code coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-coverage
+          path: target/site/jacoco/
+
+      - name: Upload API documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-documentation
+          path: target/reports/apidocs/
 
       - name: Display job status
-        run: echo "This job's status is ${{ job.status }}."
+        if: always()
+        run: echo "Job status is ${{ job.status }}."
